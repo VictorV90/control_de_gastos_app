@@ -95,4 +95,12 @@
     <string name="btn_volver_login">¿Ya tienes cuenta? Inicia sesión</string>
     <string name="btn_salir">Salir</string>
     <string name="btn_volver">Volver</string>
+
+    <!-- ===== Commit 4 Jairo: Leer campos (Agregar e IA) ===== -->
+    <string name="error_descripcion_vacia">Ingresa la descripción del gasto</string>
+    <string name="error_monto_vacio">Ingresa el monto del gasto</string>
+    <string name="toast_gasto_guardado">Gasto guardado: %1$s por $%2$s en %3$s</string>
+    <string name="error_consulta_vacia">Escribe tu consulta para el asistente</string>
+    <string name="ia_respuesta_inicial">Aquí aparecerá la respuesta del asistente.</string>
+    <string name="ia_respuesta_formato">Tu consulta: %1$s\n\n%2$s</string>
 </resources>
