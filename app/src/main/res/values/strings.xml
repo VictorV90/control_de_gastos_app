@@ -91,4 +91,8 @@
     <string name="btn_editar_gasto">Editar</string>
     <string name="btn_marcar_revisado">Marcar como revisado</string>
     <string name="btn_eliminar_gasto">Eliminar gasto</string>
+
+    <string name="btn_volver_login">¿Ya tienes cuenta? Inicia sesión</string>
+    <string name="btn_salir">Salir</string>
+    <string name="btn_volver">Volver</string>
 </resources>

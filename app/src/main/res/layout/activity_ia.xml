@@ -12,19 +12,37 @@
         android:layout_height="wrap_content"
         android:padding="32dp">
 
+
+        <!-- Botón para volver a la Lista -->
+        <Button
+            android:id="@+id/btnCerrarIa"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/btn_volver"
+            android:textColor="@color/texto_principal"
+            app:icon="@drawable/ic_logout"
+            app:iconGravity="textStart"
+            app:iconTint="@color/texto_principal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:onClick="volver" />
+
+
         <!-- Título de la pantalla -->
         <TextView
             android:id="@+id/txtTituloIa"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="4dp"
             android:text="@string/ia_titulo"
             android:textColor="@color/texto_principal"
             android:textSize="26sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toBottomOf="@id/btnCerrarIa" />
 
         <!-- Subtítulo descriptivo -->
         <TextView
