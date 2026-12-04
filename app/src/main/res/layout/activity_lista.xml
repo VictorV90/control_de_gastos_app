@@ -110,6 +110,8 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/layGasto1"
                 style="@style/TarjetaGasto"
+                android:focusable="true"
+                android:onClick="abrirDetalle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -161,6 +163,8 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/layGasto2"
                 style="@style/TarjetaGasto"
+                android:focusable="true"
+                android:onClick="abrirDetalle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -212,6 +216,8 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/layGasto3"
                 style="@style/TarjetaGasto"
+                android:focusable="true"
+                android:onClick="abrirDetalle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -263,6 +269,8 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/layGasto4"
                 style="@style/TarjetaGasto"
+                android:focusable="true"
+                android:onClick="abrirDetalle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"

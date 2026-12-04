@@ -30,6 +30,40 @@ class ListaActivity : AppCompatActivity() {
         startActivity(intent)
     }
 
+    fun abrirDetalle(view: View) {
+        val intent = Intent(this, DetalleActivity::class.java)
+
+        // Según la fila tocada, se envían sus datos al Detalle
+        when (view.id) {
+            R.id.layGasto1 -> {
+                intent.putExtra("nombre", getString(R.string.gasto1_nombre))
+                intent.putExtra("categoria", getString(R.string.gasto1_categoria))
+                intent.putExtra("fecha", getString(R.string.gasto1_fecha))
+                intent.putExtra("monto", 45990)
+            }
+            R.id.layGasto2 -> {
+                intent.putExtra("nombre", getString(R.string.gasto2_nombre))
+                intent.putExtra("categoria", getString(R.string.gasto2_categoria))
+                intent.putExtra("fecha", getString(R.string.gasto2_fecha))
+                intent.putExtra("monto", 1250)
+            }
+            R.id.layGasto3 -> {
+                intent.putExtra("nombre", getString(R.string.gasto3_nombre))
+                intent.putExtra("categoria", getString(R.string.gasto3_categoria))
+                intent.putExtra("fecha", getString(R.string.gasto3_fecha))
+                intent.putExtra("monto", 28400)
+            }
+            R.id.layGasto4 -> {
+                intent.putExtra("nombre", getString(R.string.gasto4_nombre))
+                intent.putExtra("categoria", getString(R.string.gasto4_categoria))
+                intent.putExtra("fecha", getString(R.string.gasto4_fecha))
+                intent.putExtra("monto", 6500)
+            }
+        }
+
+        startActivity(intent)
+    }
+
     fun cerrarSesion(view: View) {
         val intent = Intent(this, MainActivity::class.java)
         startActivity(intent)

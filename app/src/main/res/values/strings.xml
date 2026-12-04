@@ -103,4 +103,7 @@
     <string name="error_consulta_vacia">Escribe tu consulta para el asistente</string>
     <string name="ia_respuesta_inicial">Aquí aparecerá la respuesta del asistente.</string>
     <string name="ia_respuesta_formato">Tu consulta: %1$s\n\n%2$s</string>
+
+    <!-- ===== Commit 5 Jairo: Lista abre el detalle ===== -->
+    <string name="formato_monto">$%1$s</string>
 </resources>
