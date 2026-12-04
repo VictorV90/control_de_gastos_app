@@ -86,7 +86,8 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/edtContrasena"
-            app:layout_constraintWidth_max="320dp" />
+            app:layout_constraintWidth_max="320dp"
+            android:onClick="ingresar" />
 
         <!-- Botón secundario para ir a Registro -->
         <Button
@@ -100,7 +101,8 @@
             android:textColor="@color/colorPrimary"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/btnIngresar" />
+            app:layout_constraintTop_toBottomOf="@+id/btnIngresar"
+            android:onClick="irARegistro" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>
