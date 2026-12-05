@@ -7,6 +7,8 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.content.Intent
 import android.view.View
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 
 class ListaActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -18,6 +20,21 @@ class ListaActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        // 1. Crear la lista de gastos (6 registros)
+        val listaGastos = listOf(
+            Gasto(getString(R.string.gasto1_nombre), getString(R.string.gasto1_categoria), getString(R.string.gasto1_fecha), 45990),
+            Gasto(getString(R.string.gasto2_nombre), getString(R.string.gasto2_categoria), getString(R.string.gasto2_fecha), 1250),
+            Gasto(getString(R.string.gasto3_nombre), getString(R.string.gasto3_categoria), getString(R.string.gasto3_fecha), 28400),
+            Gasto(getString(R.string.gasto4_nombre), getString(R.string.gasto4_categoria), getString(R.string.gasto4_fecha), 6500),
+            Gasto(getString(R.string.gasto5_nombre), getString(R.string.gasto5_categoria), getString(R.string.gasto5_fecha), 8990),
+            Gasto(getString(R.string.gasto6_nombre), getString(R.string.gasto6_categoria), getString(R.string.gasto6_fecha), 5000)
+        )
+
+        // 2. Conectar el RecyclerView con su adaptador
+        val rvGastos = findViewById<RecyclerView>(R.id.rvGastos)
+        rvGastos.layoutManager = LinearLayoutManager(this)
+        rvGastos.adapter = GastoAdapter(listaGastos)
     }
 
     fun irAAgregar(view: View) {
@@ -27,40 +44,6 @@ class ListaActivity : AppCompatActivity() {
 
     fun irAIa(view: View) {
         val intent = Intent(this, IaActivity::class.java)
-        startActivity(intent)
-    }
-
-    fun abrirDetalle(view: View) {
-        val intent = Intent(this, DetalleActivity::class.java)
-
-        // Según la fila tocada, se envían sus datos al Detalle
-        when (view.id) {
-            R.id.layGasto1 -> {
-                intent.putExtra("nombre", getString(R.string.gasto1_nombre))
-                intent.putExtra("categoria", getString(R.string.gasto1_categoria))
-                intent.putExtra("fecha", getString(R.string.gasto1_fecha))
-                intent.putExtra("monto", 45990)
-            }
-            R.id.layGasto2 -> {
-                intent.putExtra("nombre", getString(R.string.gasto2_nombre))
-                intent.putExtra("categoria", getString(R.string.gasto2_categoria))
-                intent.putExtra("fecha", getString(R.string.gasto2_fecha))
-                intent.putExtra("monto", 1250)
-            }
-            R.id.layGasto3 -> {
-                intent.putExtra("nombre", getString(R.string.gasto3_nombre))
-                intent.putExtra("categoria", getString(R.string.gasto3_categoria))
-                intent.putExtra("fecha", getString(R.string.gasto3_fecha))
-                intent.putExtra("monto", 28400)
-            }
-            R.id.layGasto4 -> {
-                intent.putExtra("nombre", getString(R.string.gasto4_nombre))
-                intent.putExtra("categoria", getString(R.string.gasto4_categoria))
-                intent.putExtra("fecha", getString(R.string.gasto4_fecha))
-                intent.putExtra("monto", 6500)
-            }
-        }
-
         startActivity(intent)
     }
 
