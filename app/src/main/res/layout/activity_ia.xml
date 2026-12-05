@@ -91,7 +91,8 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/edtConsultaIa"
-            app:layout_constraintWidth_max="320dp" />
+            app:layout_constraintWidth_max="320dp"
+            android:onClick="preguntarIa" />
 
         <!-- Etiqueta del bloque de respuesta -->
         <TextView
@@ -118,7 +119,7 @@
             android:lineSpacingExtra="4dp"
             android:minHeight="150dp"
             android:padding="16dp"
-            android:text="@string/ia_respuesta_ejemplo"
+            android:text="@string/ia_respuesta_inicial"
             android:textColor="@color/texto_principal"
             android:textSize="15sp"
             app:layout_constraintEnd_toEndOf="parent"

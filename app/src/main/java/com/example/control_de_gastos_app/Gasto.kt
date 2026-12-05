@@ -1,0 +1,9 @@
+package com.example.control_de_gastos_app
+
+// Modelo de datos: representa un gasto de la lista
+data class Gasto(
+    val descripcion: String,
+    val categoria: String,
+    val fecha: String,
+    var monto: Int
+)
