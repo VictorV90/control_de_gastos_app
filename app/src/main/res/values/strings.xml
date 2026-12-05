@@ -36,7 +36,7 @@
     <string name="titulo_lista">Mis gastos</string>
     <string name="btn_agregar_gasto">Agregar</string>
     <string name="btn_ir_ia">Asistente IA</string>
-    <string name="txt_total_mes">Total del mes: $82.140</string>
+    <string name="txt_total_mes">Total del mes: $96.130</string>
     <string name="gasto1_nombre">Supermercado del barrio</string>
     <string name="gasto1_categoria">Alimentación</string>
     <string name="gasto1_fecha">03/11/2026</string>
@@ -44,15 +44,12 @@
     <string name="gasto2_nombre">Pasaje de bus</string>
     <string name="gasto2_categoria">Transporte</string>
     <string name="gasto2_fecha">05/11/2026</string>
-    <string name="gasto2_monto">$1.250</string>
     <string name="gasto3_nombre">Cuenta de la luz</string>
     <string name="gasto3_categoria">Cuentas básicas</string>
     <string name="gasto3_fecha">10/11/2026</string>
-    <string name="gasto3_monto">$28.400</string>
     <string name="gasto4_nombre">Café con amigos</string>
     <string name="gasto4_categoria">Ocio</string>
     <string name="gasto4_fecha">14/11/2026</string>
-    <string name="gasto4_monto">$6.500</string>
 
     <!-- Agregar -->
     <string name="titulo_agregar">Nuevo gasto</string>
@@ -106,4 +103,15 @@
 
     <!-- ===== Commit 5 Jairo: Lista abre el detalle ===== -->
     <string name="formato_monto">$%1$s</string>
+
+    <!-- ===== Commit 6 Jairo: Modelo y fila ===== -->
+    <string name="btn_sumar_mil">+1000</string>
+
+    <!-- ===== Commit 8 Jairo: RecyclerView ===== -->
+    <string name="gasto5_nombre">Remedios en la farmacia</string>
+    <string name="gasto5_categoria">Salud</string>
+    <string name="gasto5_fecha">17/11/2026</string>
+    <string name="gasto6_nombre">Carga de tarjeta Bip!</string>
+    <string name="gasto6_categoria">Transporte</string>
+    <string name="gasto6_fecha">20/11/2026</string>
 </resources>
