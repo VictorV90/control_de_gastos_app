@@ -12,6 +12,11 @@ import android.widget.EditText
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.Toast
+import android.widget.Button
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.FirebaseNetworkException
+import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
+import com.google.firebase.auth.FirebaseAuthUserCollisionException
 
 class RegistroActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -95,9 +100,28 @@ class RegistroActivity : AppCompatActivity() {
             return
         }
 
-        // Si todo es válido (en el Commit 10 aquí conectaremos Firebase Auth)
-        Toast.makeText(this, "Cuenta validada para $nombre ($objetivo)", Toast.LENGTH_LONG).show()
-        finish()
+        // 7. Crear usuario en Firebase Authentication
+        val btnRegistrar = findViewById<Button>(R.id.btnRegistrar)
+        btnRegistrar.isEnabled = false
+
+        val auth = FirebaseAuth.getInstance()
+        auth.createUserWithEmailAndPassword(correo, contrasena)
+            .addOnCompleteListener(this) { task ->
+                btnRegistrar.isEnabled = true
+                if (task.isSuccessful) {
+                    Toast.makeText(this, "Cuenta creada para $nombre ($objetivo)", Toast.LENGTH_LONG).show()
+                    auth.signOut()
+                    finish()
+                } else {
+                    val errorMensaje = when (task.exception) {
+                        is FirebaseAuthUserCollisionException -> "Este correo ya está registrado"
+                        is FirebaseAuthInvalidCredentialsException -> "El formato del correo no es válido"
+                        is FirebaseNetworkException -> "Sin conexión a internet"
+                        else -> "No se pudo crear la cuenta"
+                    }
+                    Toast.makeText(this, errorMensaje, Toast.LENGTH_LONG).show()
+                }
+            }
     }
 
 }
