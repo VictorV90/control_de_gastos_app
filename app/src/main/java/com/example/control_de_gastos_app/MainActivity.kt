@@ -5,10 +5,15 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import android.content.Intent
 import android.util.Patterns
 import android.view.View
 import android.widget.EditText
+import android.content.Intent
+import android.widget.Toast
+import com.google.firebase.FirebaseNetworkException
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
+import com.google.firebase.auth.FirebaseAuthInvalidUserException
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,6 +24,15 @@ class MainActivity : AppCompatActivity() {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        val usuarioActual = FirebaseAuth.getInstance().currentUser
+        if (usuarioActual != null) {
+            startActivity(Intent(this, ListaActivity::class.java))
+            finish()
         }
     }
     fun ingresar(view: View) {
@@ -56,10 +70,27 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        // Si pasa todas las validaciones, abre Lista y cierra el Login
-        val intent = Intent(this, ListaActivity::class.java)
-        startActivity(intent)
-        finish()
+        // Autenticación real con Firebase
+        view.isEnabled = false
+
+        val auth = FirebaseAuth.getInstance()
+        auth.signInWithEmailAndPassword(correo, contrasena)
+            .addOnCompleteListener(this) { task ->
+                view.isEnabled = true
+                if (task.isSuccessful) {
+                    Toast.makeText(this, "Bienvenido", Toast.LENGTH_SHORT).show()
+                    startActivity(Intent(this, ListaActivity::class.java))
+                    finish()
+                } else {
+                    val errorMensaje = when (task.exception) {
+                        is FirebaseAuthInvalidUserException,
+                        is FirebaseAuthInvalidCredentialsException -> "Correo o contraseña incorrectos"
+                        is FirebaseNetworkException -> "Sin conexión a internet"
+                        else -> "Error al iniciar sesión"
+                    }
+                    Toast.makeText(this, errorMensaje, Toast.LENGTH_LONG).show()
+                }
+            }
     }
 
     fun irARegistro(view: View) {
