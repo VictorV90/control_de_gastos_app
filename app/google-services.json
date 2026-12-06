@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "246967219251",
+    "project_id": "control-de-gastos-app-es2",
+    "storage_bucket": "control-de-gastos-app-es2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:246967219251:android:05c2984a531a155a239f46",
+        "android_client_info": {
+          "package_name": "com.example.control_de_gastos_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCe4kyn3GJaKwxhW71m2mlBNzEjRrxah5A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
