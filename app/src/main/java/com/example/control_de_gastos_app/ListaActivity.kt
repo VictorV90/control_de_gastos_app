@@ -9,6 +9,7 @@ import android.content.Intent
 import android.view.View
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
 
 class ListaActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -48,7 +49,12 @@ class ListaActivity : AppCompatActivity() {
     }
 
     fun cerrarSesion(view: View) {
+        // Cierra la sesión en Firebase para que al reabrir la app pida login
+        FirebaseAuth.getInstance().signOut()
+
+        // Vuelve al Login, borra el historial de pantallas y cierra la Lista
         val intent = Intent(this, MainActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)
         finish()
     }
