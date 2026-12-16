@@ -24,12 +24,12 @@ class ListaActivity : AppCompatActivity() {
 
         // 1. Crear la lista de gastos (6 registros)
         val listaGastos = listOf(
-            Gasto(getString(R.string.gasto1_nombre), getString(R.string.gasto1_categoria), getString(R.string.gasto1_fecha), 45990),
-            Gasto(getString(R.string.gasto2_nombre), getString(R.string.gasto2_categoria), getString(R.string.gasto2_fecha), 1250),
-            Gasto(getString(R.string.gasto3_nombre), getString(R.string.gasto3_categoria), getString(R.string.gasto3_fecha), 28400),
-            Gasto(getString(R.string.gasto4_nombre), getString(R.string.gasto4_categoria), getString(R.string.gasto4_fecha), 6500),
-            Gasto(getString(R.string.gasto5_nombre), getString(R.string.gasto5_categoria), getString(R.string.gasto5_fecha), 8990),
-            Gasto(getString(R.string.gasto6_nombre), getString(R.string.gasto6_categoria), getString(R.string.gasto6_fecha), 5000)
+            Gasto("",getString(R.string.gasto1_nombre), getString(R.string.gasto1_categoria), getString(R.string.gasto1_fecha), 45990),
+            Gasto("",getString(R.string.gasto2_nombre), getString(R.string.gasto2_categoria), getString(R.string.gasto2_fecha), 1250),
+            Gasto("",getString(R.string.gasto3_nombre), getString(R.string.gasto3_categoria), getString(R.string.gasto3_fecha), 28400),
+            Gasto("",getString(R.string.gasto4_nombre), getString(R.string.gasto4_categoria), getString(R.string.gasto4_fecha), 6500),
+            Gasto("",getString(R.string.gasto5_nombre), getString(R.string.gasto5_categoria), getString(R.string.gasto5_fecha), 8990),
+            Gasto("",getString(R.string.gasto6_nombre), getString(R.string.gasto6_categoria), getString(R.string.gasto6_fecha), 5000)
         )
 
         // 2. Conectar el RecyclerView con su adaptador
