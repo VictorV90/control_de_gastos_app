@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/fondo_pantalla"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    tools:context=".IaActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -109,7 +111,7 @@
             app:layout_constraintTop_toBottomOf="@+id/btnPreguntarIa"
             app:layout_constraintWidth_max="488dp" />
 
-        <!-- Área de respuesta con texto de ejemplo -->
+        <!-- Área de respuesta: el texto de ejemplo solo se ve en el diseño, no en la app -->
         <TextView
             android:id="@+id/txtRespuesta"
             android:layout_width="0dp"
@@ -119,7 +121,7 @@
             android:lineSpacingExtra="4dp"
             android:minHeight="150dp"
             android:padding="16dp"
-            android:text="@string/ia_respuesta_inicial"
+            tools:text="@string/ia_respuesta_inicial"
             android:textColor="@color/texto_principal"
             android:textSize="15sp"
             app:layout_constraintEnd_toEndOf="parent"
