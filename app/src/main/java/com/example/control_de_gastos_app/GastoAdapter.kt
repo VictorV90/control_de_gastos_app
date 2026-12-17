@@ -12,8 +12,10 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import java.util.Locale
 
-class GastoAdapter(private val listaGastos: List<Gasto>) :
-    RecyclerView.Adapter<GastoAdapter.GastoViewHolder>() {
+class GastoAdapter(
+    private val listaGastos: List<Gasto>,
+    private val onMontoActualizado: () -> Unit = {}
+) : RecyclerView.Adapter<GastoAdapter.GastoViewHolder>() {
 
     class GastoViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val txtDescripcionItem: TextView = itemView.findViewById(R.id.txtDescripcionItem)
@@ -22,13 +24,13 @@ class GastoAdapter(private val listaGastos: List<Gasto>) :
         val txtFechaItem: TextView = itemView.findViewById(R.id.txtFechaItem)
         val btnSumarMil: Button = itemView.findViewById(R.id.btnSumarMil)
 
-        fun mostrar(gasto: Gasto) {
+        fun mostrar(gasto: Gasto, onMontoActualizado: () -> Unit) {
             txtDescripcionItem.text = gasto.descripcion
             txtCategoriaItem.text = gasto.categoria
             txtFechaItem.text = gasto.fecha
             mostrarMonto(gasto)
 
-            // Botón +1000: guarda el nuevo monto en Firestore y lo actualiza en pantalla
+            // Botón +1000: guarda el nuevo monto en Firestore y actualiza fila y total
             btnSumarMil.setOnClickListener {
                 if (gasto.id.isEmpty()) return@setOnClickListener
 
@@ -48,6 +50,7 @@ class GastoAdapter(private val listaGastos: List<Gasto>) :
                         if (task.isSuccessful) {
                             gasto.monto = nuevoMonto
                             mostrarMonto(gasto)
+                            onMontoActualizado()
                         } else {
                             Toast.makeText(
                                 itemView.context,
@@ -83,7 +86,7 @@ class GastoAdapter(private val listaGastos: List<Gasto>) :
     }
 
     override fun onBindViewHolder(holder: GastoViewHolder, position: Int) {
-        holder.mostrar(listaGastos[position])
+        holder.mostrar(listaGastos[position], onMontoActualizado)
     }
 
     override fun getItemCount(): Int {

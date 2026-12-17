@@ -3,6 +3,7 @@ package com.example.control_de_gastos_app
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -12,10 +13,12 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import java.util.Locale
 
 class ListaActivity : AppCompatActivity() {
 
     private lateinit var rvGastos: RecyclerView
+    private lateinit var txtTotalMes: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,6 +29,9 @@ class ListaActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        txtTotalMes = findViewById(R.id.txtTotalMes)
+        txtTotalMes.text = "Total del mes: ..."
 
         rvGastos = findViewById(R.id.rvGastos)
         rvGastos.layoutManager = LinearLayoutManager(this)
@@ -58,7 +64,10 @@ class ListaActivity : AppCompatActivity() {
                         )
                         lista.add(gasto)
                     }
-                    rvGastos.adapter = GastoAdapter(lista)
+                    actualizarTotal(lista)
+                    rvGastos.adapter = GastoAdapter(lista) {
+                        actualizarTotal(lista)
+                    }
                 } else {
                     Toast.makeText(
                         this,
@@ -67,6 +76,12 @@ class ListaActivity : AppCompatActivity() {
                     ).show()
                 }
             }
+    }
+
+    private fun actualizarTotal(lista: List<Gasto>) {
+        val total = lista.sumOf { it.monto }
+        val totalTexto = String.format(Locale.US, "%,d", total).replace(",", ".")
+        txtTotalMes.text = "Total del mes: ${getString(R.string.formato_monto, totalTexto)}"
     }
 
     fun irAAgregar(view: View) {
