@@ -29,7 +29,6 @@
     <string name="hint_consulta_ia">Ej: ¿Cómo puedo reducir mis gastos diarios?</string>
     <string name="btn_preguntar_ia">Preguntar a la IA</string>
     <string name="ia_etiqueta_respuesta">Respuesta del asistente:</string>
-    <string name="ia_respuesta_ejemplo">Según tus registros de ejemplo de este mes, gastaste $85.000 en alimentación y $45.000 en transporte. Para ahorrar $25.000 mensuales, te sugiero planificar compras semanales y fijar un tope diario para gastos hormiga.</string>
 
     <!-- ===== Parte Jairo: Lista, Agregar, Detalle ===== -->
     <!-- Lista -->
@@ -99,7 +98,6 @@
     <string name="toast_gasto_guardado">Gasto guardado: %1$s por $%2$s en %3$s</string>
     <string name="error_consulta_vacia">Escribe tu consulta para el asistente</string>
     <string name="ia_respuesta_inicial">Aquí aparecerá la respuesta del asistente.</string>
-    <string name="ia_respuesta_formato">Tu consulta: %1$s\n\n%2$s</string>
 
     <!-- ===== Commit 5 Jairo: Lista abre el detalle ===== -->
     <string name="formato_monto">$%1$s</string>
