@@ -187,6 +187,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
+            android:onClick="eliminarGasto"
             android:text="@string/btn_eliminar_gasto"
             android:textColor="@color/color_gasto"
             app:layout_constraintWidth_max="320dp"

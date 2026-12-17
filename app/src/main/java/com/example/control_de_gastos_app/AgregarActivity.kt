@@ -1,14 +1,16 @@
 package com.example.control_de_gastos_app
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import android.view.View
 import android.widget.EditText
 import android.widget.Spinner
 import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class AgregarActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -25,10 +27,12 @@ class AgregarActivity : AppCompatActivity() {
     fun guardarGasto(view: View) {
         val edtNombreGasto = findViewById<EditText>(R.id.edtNombreGasto)
         val edtMonto = findViewById<EditText>(R.id.edtMonto)
+        val edtFecha = findViewById<EditText>(R.id.edtFecha)
         val spnCategoria = findViewById<Spinner>(R.id.spnCategoria)
 
         val descripcion = edtNombreGasto.text.toString().trim()
-        val monto = edtMonto.text.toString().trim()
+        val montoTexto = edtMonto.text.toString().trim()
+        val fecha = edtFecha.text.toString().trim()
         val categoria = spnCategoria.selectedItem.toString()
 
         // 1. Validar descripción vacía
@@ -38,17 +42,61 @@ class AgregarActivity : AppCompatActivity() {
             return
         }
 
-        // 2. Validar monto vacío
-        if (monto.isEmpty()) {
+        // 2. Validar monto vacío o no numérico con toIntOrNull()
+        if (montoTexto.isEmpty()) {
             edtMonto.error = getString(R.string.error_monto_vacio)
             edtMonto.requestFocus()
             return
         }
+        val monto = montoTexto.toIntOrNull()
+        if (monto == null || monto <= 0) {
+            edtMonto.error = "Ingresa un monto numérico válido"
+            edtMonto.requestFocus()
+            return
+        }
 
-        // 3. Mostrar lo escrito y la categoría del Spinner, y volver a la Lista
-        val mensaje = getString(R.string.toast_gasto_guardado, descripcion, monto, categoria)
-        Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show()
-        finish()
+        // 3. Validar fecha vacía
+        if (fecha.isEmpty()) {
+            edtFecha.error = "Ingresa una fecha"
+            edtFecha.requestFocus()
+            return
+        }
+
+        // 4. Guardar en usuarios/{uid}/gastos
+        val uid = FirebaseAuth.getInstance().currentUser!!.uid
+        val datos = hashMapOf(
+            "descripcion" to descripcion,
+            "categoria" to categoria,
+            "fecha" to fecha,
+            "monto" to monto
+        )
+
+        view.isEnabled = false
+
+        FirebaseFirestore.getInstance()
+            .collection("usuarios")
+            .document(uid)
+            .collection("gastos")
+            .add(datos)
+            .addOnCompleteListener { task ->
+                view.isEnabled = true
+                if (task.isSuccessful) {
+                    val mensaje = getString(
+                        R.string.toast_gasto_guardado,
+                        descripcion,
+                        monto.toString(),
+                        categoria
+                    )
+                    Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show()
+                    finish()
+                } else {
+                    Toast.makeText(
+                        this,
+                        "Error al guardar: ${task.exception?.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
     }
 
     fun volver(view: View) {
