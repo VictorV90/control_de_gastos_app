@@ -1,5 +1,6 @@
 package com.example.control_de_gastos_app
 
+import android.app.DatePickerDialog
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
@@ -11,6 +12,8 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import java.util.Calendar
+import java.util.Locale
 
 class AgregarActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -22,6 +25,43 @@ class AgregarActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        // Configurar el campo fecha para que abra el calendario en un solo toque
+        val edtFecha = findViewById<EditText>(R.id.edtFecha)
+        edtFecha.isFocusable = false
+        edtFecha.isFocusableInTouchMode = false
+        edtFecha.isClickable = true
+        edtFecha.isCursorVisible = false
+
+        edtFecha.setOnClickListener {
+            mostrarSelectorFecha(edtFecha)
+        }
+    }
+
+    private fun mostrarSelectorFecha(edtFecha: EditText) {
+        val calendario = Calendar.getInstance()
+        val anio = calendario.get(Calendar.YEAR)
+        val mes = calendario.get(Calendar.MONTH)
+        val dia = calendario.get(Calendar.DAY_OF_MONTH)
+
+        DatePickerDialog(
+            this,
+            { _, anioSel, mesSel, diaSel ->
+                // mesSel parte en 0 (enero = 0, diciembre = 11), por eso se suma 1
+                val fechaFormateada = String.format(
+                    Locale.US,
+                    "%02d/%02d/%04d",
+                    diaSel,
+                    mesSel + 1,
+                    anioSel
+                )
+                edtFecha.setText(fechaFormateada)
+                edtFecha.error = null
+            },
+            anio,
+            mes,
+            dia
+        ).show()
     }
 
     fun guardarGasto(view: View) {
@@ -55,15 +95,15 @@ class AgregarActivity : AppCompatActivity() {
             return
         }
 
-        // 3. Validar fecha vacía
+        // 3. Validar fecha seleccionada
         if (fecha.isEmpty()) {
-            edtFecha.error = "Ingresa una fecha"
-            edtFecha.requestFocus()
+            edtFecha.error = "Selecciona una fecha"
+            Toast.makeText(this, "Selecciona una fecha en el calendario", Toast.LENGTH_SHORT).show()
             return
         }
 
         // 4. Guardar en usuarios/{uid}/gastos
-        val uid = FirebaseAuth.getInstance().currentUser!!.uid
+        val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
         val datos = hashMapOf(
             "descripcion" to descripcion,
             "categoria" to categoria,
