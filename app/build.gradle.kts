@@ -42,10 +42,10 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
-    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
-    implementation("com.google.firebase:firebase-auth")
+
+    // Firebase: un solo BoM (lista de versiones compatibles) para todas las librerías
     implementation(platform("com.google.firebase:firebase-bom:34.12.0"))
-    implementation("com.google.firebase:firebase-auth")
-    implementation("com.google.firebase:firebase-firestore")
-    implementation("com.google.firebase:firebase-ai")
+    implementation("com.google.firebase:firebase-auth")       // cuentas (Login y Registro)
+    implementation("com.google.firebase:firebase-firestore")  // base de datos en la nube
+    implementation("com.google.firebase:firebase-ai")         // Gemini con Firebase AI Logic
 }
