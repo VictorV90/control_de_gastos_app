@@ -6,5 +6,8 @@ data class Gasto(
     val descripcion: String,
     val categoria: String,
     val fecha: String,
-    var monto: Int
+    var monto: Int,
+    val medioPago: String = "",
+    val nota: String = "",
+    val revisado: Boolean = false
 )

@@ -60,7 +60,10 @@ class ListaActivity : AppCompatActivity() {
                             descripcion = doc.getString("descripcion") ?: "",
                             categoria = doc.getString("categoria") ?: "",
                             fecha = doc.getString("fecha") ?: "",
-                            monto = (doc.getLong("monto") ?: 0L).toInt()
+                            monto = (doc.getLong("monto") ?: 0L).toInt(),
+                            medioPago = doc.getString("medioPago") ?: "",
+                            nota = doc.getString("nota") ?: "",
+                            revisado = doc.getBoolean("revisado") ?: false
                         )
                         lista.add(gasto)
                     }

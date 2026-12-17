@@ -61,7 +61,7 @@ class GastoAdapter(
                     }
             }
 
-            // Clic en la fila completa: envía también el ID al Detalle
+            // Clic en la fila completa: envía todos los datos del gasto al Detalle
             itemView.setOnClickListener {
                 val contexto = itemView.context
                 val intent = Intent(contexto, DetalleActivity::class.java)
@@ -70,6 +70,9 @@ class GastoAdapter(
                 intent.putExtra("categoria", gasto.categoria)
                 intent.putExtra("fecha", gasto.fecha)
                 intent.putExtra("monto", gasto.monto)
+                intent.putExtra("medioPago", gasto.medioPago)
+                intent.putExtra("nota", gasto.nota)
+                intent.putExtra("revisado", gasto.revisado)
                 contexto.startActivity(intent)
             }
         }
