@@ -114,4 +114,12 @@
     <string name="gasto6_nombre">Carga de tarjeta Bip!</string>
     <string name="gasto6_categoria">Transporte</string>
     <string name="gasto6_fecha">20/11/2026</string>
+
+    <!-- ===== S7 Jairo: Textos para Gemini ===== -->
+    <string name="modelo_gemini" translatable="false">gemini-3.5-flash-lite</string>
+    <string name="ia_instruccion">Eres un asistente de finanzas personales. La persona pregunta: %1$s\n\nEstos son sus gastos registrados (descripción, categoría y monto en pesos chilenos):\n%2$s\nResponde usando solo los gastos de esta lista y nómbralos por su descripción. Indica en qué se fue la mayor parte de la plata y entrega un consejo concreto para ahorrar. Responde en español, con lenguaje respetuoso, en texto simple y sin formato Markdown: sin asteriscos, sin numerales y sin viñetas con símbolos.</string>
+    <string name="ia_linea_gasto">- %1$s, categoría %2$s, monto $%3$s</string>
+    <string name="ia_esperando">Analizando tus gastos…</string>
+    <string name="ia_sin_gastos">Aún no tienes gastos registrados. Agrega al menos uno desde la Lista para que el asistente pueda analizarlos.</string>
+    <string name="ia_error_conexion">No se pudo conectar con el asistente. Revisa tu conexión a internet e inténtalo de nuevo.</string>
 </resources>
