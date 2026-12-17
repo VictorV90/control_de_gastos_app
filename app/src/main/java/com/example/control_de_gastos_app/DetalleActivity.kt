@@ -1,10 +1,14 @@
 package com.example.control_de_gastos_app
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -15,6 +19,36 @@ import java.util.Locale
 class DetalleActivity : AppCompatActivity() {
 
     private var gastoId: String = ""
+    private var nombreActual: String = ""
+    private var categoriaActual: String = ""
+    private var fechaActual: String = ""
+    private var montoActual: Int = 0
+    private var medioPagoActual: String = ""
+    private var notaActual: String = ""
+    private var revisadoActual: Boolean = false
+
+    private lateinit var txtDetalleNombre: TextView
+    private lateinit var txtDetalleCategoria: TextView
+    private lateinit var txtDetalleFecha: TextView
+    private lateinit var txtDetalleMonto: TextView
+    private lateinit var txtDetalleMedioPago: TextView
+    private lateinit var txtDetalleNota: TextView
+    private lateinit var txtDetalleEstado: TextView
+    private lateinit var btnMarcarRevisado: Button
+
+    private val editarLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK && result.data != null) {
+                val data = result.data!!
+                nombreActual = data.getStringExtra("nombre") ?: nombreActual
+                categoriaActual = data.getStringExtra("categoria") ?: categoriaActual
+                fechaActual = data.getStringExtra("fecha") ?: fechaActual
+                montoActual = data.getIntExtra("monto", montoActual)
+                medioPagoActual = data.getStringExtra("medioPago") ?: medioPagoActual
+                notaActual = data.getStringExtra("nota") ?: notaActual
+                mostrarDatos()
+            }
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,26 +60,108 @@ class DetalleActivity : AppCompatActivity() {
             insets
         }
 
-        // 1. Leer los datos (incluido el ID) que envió la Lista
+        // 1. Referencias de la tarjeta y botones
+        txtDetalleNombre = findViewById(R.id.txtDetalleNombre)
+        txtDetalleCategoria = findViewById(R.id.txtDetalleCategoria)
+        txtDetalleFecha = findViewById(R.id.txtDetalleFecha)
+        txtDetalleMonto = findViewById(R.id.txtDetalleMonto)
+        txtDetalleMedioPago = findViewById(R.id.txtDetalleMedioPago)
+        txtDetalleNota = findViewById(R.id.txtDetalleNota)
+        txtDetalleEstado = findViewById(R.id.txtDetalleEstado)
+        btnMarcarRevisado = findViewById(R.id.btnMarcarRevisado)
+
+        // 2. Leer los datos (incluido el ID) que envió la Lista
         gastoId = intent.getStringExtra("id") ?: ""
-        val nombre = intent.getStringExtra("nombre")
-        val categoria = intent.getStringExtra("categoria")
-        val fecha = intent.getStringExtra("fecha")
-        val monto = intent.getIntExtra("monto", 0)
+        nombreActual = intent.getStringExtra("nombre") ?: ""
+        categoriaActual = intent.getStringExtra("categoria") ?: ""
+        fechaActual = intent.getStringExtra("fecha") ?: ""
+        montoActual = intent.getIntExtra("monto", 0)
+        medioPagoActual = intent.getStringExtra("medioPago") ?: ""
+        notaActual = intent.getStringExtra("nota") ?: ""
+        revisadoActual = intent.getBooleanExtra("revisado", false)
 
-        // 2. Dar formato al monto con punto de miles (45990 -> 45.990)
-        val montoTexto = String.format(Locale.US, "%,d", monto).replace(",", ".")
+        mostrarDatos()
 
-        // 3. Mostrar los datos en pantalla
-        val txtDetalleNombre = findViewById<TextView>(R.id.txtDetalleNombre)
-        val txtDetalleCategoria = findViewById<TextView>(R.id.txtDetalleCategoria)
-        val txtDetalleFecha = findViewById<TextView>(R.id.txtDetalleFecha)
-        val txtDetalleMonto = findViewById<TextView>(R.id.txtDetalleMonto)
+        // 3. Conectar botón Editar
+        val btnEditarGasto = findViewById<Button>(R.id.btnEditarGasto)
+        btnEditarGasto.setOnClickListener {
+            if (gastoId.isEmpty()) {
+                Toast.makeText(this, "No se encontró el ID del gasto", Toast.LENGTH_LONG).show()
+                return@setOnClickListener
+            }
 
-        txtDetalleNombre.text = nombre
-        txtDetalleCategoria.text = categoria
-        txtDetalleFecha.text = fecha
+            val intentEditar = Intent(this, AgregarActivity::class.java).apply {
+                putExtra("id", gastoId)
+                putExtra("nombre", nombreActual)
+                putExtra("categoria", categoriaActual)
+                putExtra("fecha", fechaActual)
+                putExtra("monto", montoActual)
+                putExtra("medioPago", medioPagoActual)
+                putExtra("nota", notaActual)
+            }
+            editarLauncher.launch(intentEditar)
+        }
+
+        // 4. Conectar botón Marcar como revisado
+        btnMarcarRevisado.setOnClickListener {
+            cambiarEstadoRevisado()
+        }
+    }
+
+    private fun mostrarDatos() {
+        val montoTexto = String.format(Locale.US, "%,d", montoActual).replace(",", ".")
+        txtDetalleNombre.text = nombreActual
+        txtDetalleCategoria.text = categoriaActual
+        txtDetalleFecha.text = fechaActual
         txtDetalleMonto.text = getString(R.string.formato_monto, montoTexto)
+        txtDetalleMedioPago.text = if (medioPagoActual.isNotEmpty()) medioPagoActual else "Sin especificar"
+        txtDetalleNota.text = if (notaActual.isNotEmpty()) notaActual else "Sin nota"
+
+        if (revisadoActual) {
+            txtDetalleEstado.text = "Revisado"
+            btnMarcarRevisado.text = "Marcar como pendiente"
+        } else {
+            txtDetalleEstado.text = "Pendiente"
+            btnMarcarRevisado.text = getString(R.string.btn_marcar_revisado)
+        }
+    }
+
+    private fun cambiarEstadoRevisado() {
+        if (gastoId.isEmpty()) {
+            Toast.makeText(this, "No se encontró el ID del gasto", Toast.LENGTH_LONG).show()
+            return
+        }
+
+        val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
+        val nuevoEstado = !revisadoActual
+
+        btnMarcarRevisado.isEnabled = false
+
+        FirebaseFirestore.getInstance()
+            .collection("usuarios")
+            .document(uid)
+            .collection("gastos")
+            .document(gastoId)
+            .update("revisado", nuevoEstado)
+            .addOnCompleteListener { task ->
+                btnMarcarRevisado.isEnabled = true
+                if (task.isSuccessful) {
+                    revisadoActual = nuevoEstado
+                    mostrarDatos()
+                    val mensaje = if (revisadoActual) {
+                        "Gasto marcado como revisado"
+                    } else {
+                        "Gasto marcado como pendiente"
+                    }
+                    Toast.makeText(this, mensaje, Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(
+                        this,
+                        "Error al actualizar estado: ${task.exception?.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
     }
 
     fun eliminarGasto(view: View) {
@@ -76,5 +192,9 @@ class DetalleActivity : AppCompatActivity() {
                     ).show()
                 }
             }
+    }
+
+    fun volver(view: View) {
+        finish()
     }
 }
