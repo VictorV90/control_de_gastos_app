@@ -54,7 +54,7 @@ class GastoAdapter(
                         } else {
                             Toast.makeText(
                                 itemView.context,
-                                "Error al actualizar: ${task.exception?.message}",
+                                itemView.context.getString(R.string.error_actualizar, task.exception?.message),
                                 Toast.LENGTH_LONG
                             ).show()
                         }

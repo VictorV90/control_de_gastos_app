@@ -44,28 +44,28 @@ class MainActivity : AppCompatActivity() {
 
         // 1. Validar correo vacío
         if (correo.isEmpty()) {
-            edtCorreo.error = "Ingresa tu correo electrónico"
+            edtCorreo.error = getString(R.string.error_correo_vacio)
             edtCorreo.requestFocus()
             return
         }
 
         // 2. Validar formato de correo (ej: nombre@dominio.com)
         if (!Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
-            edtCorreo.error = "Ingresa un correo válido"
+            edtCorreo.error = getString(R.string.error_correo_invalido)
             edtCorreo.requestFocus()
             return
         }
 
         // 3. Validar contraseña vacía
         if (contrasena.isEmpty()) {
-            edtContrasena.error = "Ingresa tu contraseña"
+            edtContrasena.error = getString(R.string.error_contrasena_vacia)
             edtContrasena.requestFocus()
             return
         }
 
         // 4. Validar largo mínimo de 6 caracteres (estándar que exige Firebase Auth)
         if (contrasena.length < 6) {
-            edtContrasena.error = "La contraseña debe tener al menos 6 caracteres"
+            edtContrasena.error = getString(R.string.error_contrasena_corta)
             edtContrasena.requestFocus()
             return
         }
@@ -78,15 +78,15 @@ class MainActivity : AppCompatActivity() {
             .addOnCompleteListener(this) { task ->
                 view.isEnabled = true
                 if (task.isSuccessful) {
-                    Toast.makeText(this, "Bienvenido", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.toast_bienvenido), Toast.LENGTH_SHORT).show()
                     startActivity(Intent(this, ListaActivity::class.java))
                     finish()
                 } else {
                     val errorMensaje = when (task.exception) {
                         is FirebaseAuthInvalidUserException,
-                        is FirebaseAuthInvalidCredentialsException -> "Correo o contraseña incorrectos"
-                        is FirebaseNetworkException -> "Sin conexión a internet"
-                        else -> "Error al iniciar sesión"
+                        is FirebaseAuthInvalidCredentialsException -> getString(R.string.error_credenciales)
+                        is FirebaseNetworkException -> getString(R.string.error_sin_conexion)
+                        else -> getString(R.string.error_iniciar_sesion)
                     }
                     Toast.makeText(this, errorMensaje, Toast.LENGTH_LONG).show()
                 }

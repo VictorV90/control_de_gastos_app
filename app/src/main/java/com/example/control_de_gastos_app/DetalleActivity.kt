@@ -86,7 +86,7 @@ class DetalleActivity : AppCompatActivity() {
         val btnEditarGasto = findViewById<Button>(R.id.btnEditarGasto)
         btnEditarGasto.setOnClickListener {
             if (gastoId.isEmpty()) {
-                Toast.makeText(this, "No se encontró el ID del gasto", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, getString(R.string.error_sin_id), Toast.LENGTH_LONG).show()
                 return@setOnClickListener
             }
 
@@ -114,21 +114,21 @@ class DetalleActivity : AppCompatActivity() {
         txtDetalleCategoria.text = categoriaActual
         txtDetalleFecha.text = fechaActual
         txtDetalleMonto.text = getString(R.string.formato_monto, montoTexto)
-        txtDetalleMedioPago.text = if (medioPagoActual.isNotEmpty()) medioPagoActual else "Sin especificar"
-        txtDetalleNota.text = if (notaActual.isNotEmpty()) notaActual else "Sin nota"
+        txtDetalleMedioPago.text = if (medioPagoActual.isNotEmpty()) medioPagoActual else getString(R.string.detalle_sin_medio_pago)
+        txtDetalleNota.text = if (notaActual.isNotEmpty()) notaActual else getString(R.string.detalle_sin_nota)
 
         if (revisadoActual) {
-            txtDetalleEstado.text = "Revisado"
-            btnMarcarRevisado.text = "Marcar como pendiente"
+            txtDetalleEstado.text = getString(R.string.estado_revisado)
+            btnMarcarRevisado.text = getString(R.string.btn_marcar_pendiente)
         } else {
-            txtDetalleEstado.text = "Pendiente"
+            txtDetalleEstado.text = getString(R.string.estado_pendiente)
             btnMarcarRevisado.text = getString(R.string.btn_marcar_revisado)
         }
     }
 
     private fun cambiarEstadoRevisado() {
         if (gastoId.isEmpty()) {
-            Toast.makeText(this, "No se encontró el ID del gasto", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, getString(R.string.error_sin_id), Toast.LENGTH_LONG).show()
             return
         }
 
@@ -149,15 +149,15 @@ class DetalleActivity : AppCompatActivity() {
                     revisadoActual = nuevoEstado
                     mostrarDatos()
                     val mensaje = if (revisadoActual) {
-                        "Gasto marcado como revisado"
+                        getString(R.string.toast_marcado_revisado)
                     } else {
-                        "Gasto marcado como pendiente"
+                        getString(R.string.toast_marcado_pendiente)
                     }
                     Toast.makeText(this, mensaje, Toast.LENGTH_SHORT).show()
                 } else {
                     Toast.makeText(
                         this,
-                        "Error al actualizar estado: ${task.exception?.message}",
+                        getString(R.string.error_actualizar_estado, task.exception?.message),
                         Toast.LENGTH_LONG
                     ).show()
                 }
@@ -166,7 +166,7 @@ class DetalleActivity : AppCompatActivity() {
 
     fun eliminarGasto(view: View) {
         if (gastoId.isEmpty()) {
-            Toast.makeText(this, "No se encontró el ID del gasto", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, getString(R.string.error_sin_id), Toast.LENGTH_LONG).show()
             return
         }
 
@@ -182,12 +182,12 @@ class DetalleActivity : AppCompatActivity() {
             .addOnCompleteListener { task ->
                 view.isEnabled = true
                 if (task.isSuccessful) {
-                    Toast.makeText(this, "Gasto eliminado", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.toast_gasto_eliminado), Toast.LENGTH_SHORT).show()
                     finish()
                 } else {
                     Toast.makeText(
                         this,
-                        "Error al eliminar: ${task.exception?.message}",
+                        getString(R.string.error_eliminar, task.exception?.message),
                         Toast.LENGTH_LONG
                     ).show()
                 }
