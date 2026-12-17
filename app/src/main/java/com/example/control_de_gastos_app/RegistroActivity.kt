@@ -49,38 +49,38 @@ class RegistroActivity : AppCompatActivity() {
 
         // 1. Validar nombre vacío
         if (nombre.isEmpty()) {
-            edtNombre.error = "Ingresa tu nombre"
+            edtNombre.error = getString(R.string.error_nombre_vacio)
             edtNombre.requestFocus()
             return
         }
 
         // 2. Validar correo vacío y formato válido
         if (correo.isEmpty()) {
-            edtCorreo.error = "Ingresa tu correo electrónico"
+            edtCorreo.error = getString(R.string.error_correo_vacio)
             edtCorreo.requestFocus()
             return
         }
         if (!Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
-            edtCorreo.error = "Ingresa un correo válido"
+            edtCorreo.error = getString(R.string.error_correo_invalido)
             edtCorreo.requestFocus()
             return
         }
 
         // 3. Validar contraseña vacía y largo mínimo de 6 caracteres
         if (contrasena.isEmpty()) {
-            edtContrasena.error = "Ingresa una contraseña"
+            edtContrasena.error = getString(R.string.error_contrasena_nueva)
             edtContrasena.requestFocus()
             return
         }
         if (contrasena.length < 6) {
-            edtContrasena.error = "La contraseña debe tener al menos 6 caracteres"
+            edtContrasena.error = getString(R.string.error_contrasena_corta)
             edtContrasena.requestFocus()
             return
         }
 
         // 4. Validar que ambas contraseñas coincidan
         if (repetir != contrasena) {
-            edtRepetir.error = "Las contraseñas no coinciden"
+            edtRepetir.error = getString(R.string.error_contrasenas_distintas)
             edtRepetir.requestFocus()
             return
         }
@@ -88,7 +88,7 @@ class RegistroActivity : AppCompatActivity() {
         // 5. Validar y leer la opción elegida del RadioGroup
         val idObjetivo = rgObjetivo.checkedRadioButtonId
         if (idObjetivo == -1) {
-            Toast.makeText(this, "Selecciona tu objetivo principal", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_selecciona_objetivo), Toast.LENGTH_SHORT).show()
             return
         }
         val rbSeleccionado = findViewById<RadioButton>(idObjetivo)
@@ -96,7 +96,7 @@ class RegistroActivity : AppCompatActivity() {
 
         // 6. Validar CheckBox de términos y condiciones
         if (!chkTerminos.isChecked) {
-            Toast.makeText(this, "Debes aceptar los términos y condiciones", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_aceptar_terminos), Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -109,15 +109,15 @@ class RegistroActivity : AppCompatActivity() {
             .addOnCompleteListener(this) { task ->
                 btnRegistrar.isEnabled = true
                 if (task.isSuccessful) {
-                    Toast.makeText(this, "Cuenta creada para $nombre ($objetivo)", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, getString(R.string.toast_cuenta_creada, nombre, objetivo), Toast.LENGTH_LONG).show()
                     auth.signOut()
                     finish()
                 } else {
                     val errorMensaje = when (task.exception) {
-                        is FirebaseAuthUserCollisionException -> "Este correo ya está registrado"
-                        is FirebaseAuthInvalidCredentialsException -> "El formato del correo no es válido"
-                        is FirebaseNetworkException -> "Sin conexión a internet"
-                        else -> "No se pudo crear la cuenta"
+                        is FirebaseAuthUserCollisionException -> getString(R.string.error_correo_registrado)
+                        is FirebaseAuthInvalidCredentialsException -> getString(R.string.error_formato_correo)
+                        is FirebaseNetworkException -> getString(R.string.error_sin_conexion)
+                        else -> getString(R.string.error_crear_cuenta)
                     }
                     Toast.makeText(this, errorMensaje, Toast.LENGTH_LONG).show()
                 }

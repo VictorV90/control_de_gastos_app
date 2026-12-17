@@ -67,8 +67,8 @@ class AgregarActivity : AppCompatActivity() {
             val rbCredito = findViewById<RadioButton>(R.id.rbCredito)
             val edtNota = findViewById<EditText>(R.id.edtNota)
 
-            txtTituloAgregar.text = "Editar gasto"
-            btnGuardarGasto.text = "Guardar cambios"
+            txtTituloAgregar.text = getString(R.string.titulo_editar_gasto)
+            btnGuardarGasto.text = getString(R.string.btn_guardar_cambios)
 
             edtNombreGasto.setText(intent.getStringExtra("nombre") ?: "")
             edtMonto.setText(intent.getIntExtra("monto", 0).toString())
@@ -174,24 +174,24 @@ class AgregarActivity : AppCompatActivity() {
         }
         val monto = montoTexto.toIntOrNull()
         if (monto == null || monto <= 0) {
-            edtMonto.error = "Ingresa un monto numérico válido"
+            edtMonto.error = getString(R.string.error_monto_invalido)
             edtMonto.requestFocus()
             return
         }
 
         // 3. Validar fecha seleccionada
         if (fecha.isEmpty()) {
-            edtFecha.error = "Selecciona una fecha"
-            Toast.makeText(this, "Selecciona una fecha en el calendario", Toast.LENGTH_SHORT).show()
+            edtFecha.error = getString(R.string.error_fecha_vacia)
+            Toast.makeText(this, getString(R.string.toast_fecha_calendario), Toast.LENGTH_SHORT).show()
             return
         }
 
         // 4. Validar método de pago obligatorio
         val idSeleccionado = rgMedioPago.checkedRadioButtonId
         if (idSeleccionado == -1) {
-            txtEtiquetaMedioPago.error = "Selecciona un método de pago"
+            txtEtiquetaMedioPago.error = getString(R.string.error_medio_pago)
             findViewById<ScrollView>(R.id.main).smoothScrollTo(0, txtEtiquetaMedioPago.top)
-            Toast.makeText(this, "Selecciona un método de pago", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.error_medio_pago), Toast.LENGTH_SHORT).show()
             return
         }
         val medioPago = findViewById<RadioButton>(idSeleccionado).text.toString()
@@ -230,12 +230,12 @@ class AgregarActivity : AppCompatActivity() {
                             putExtra("nota", nota)
                         }
                         setResult(Activity.RESULT_OK, resultado)
-                        Toast.makeText(this, "Gasto actualizado", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this, getString(R.string.toast_gasto_actualizado), Toast.LENGTH_SHORT).show()
                         finish()
                     } else {
                         Toast.makeText(
                             this,
-                            "Error al actualizar: ${task.exception?.message}",
+                            getString(R.string.error_actualizar, task.exception?.message),
                             Toast.LENGTH_LONG
                         ).show()
                     }
@@ -257,7 +257,7 @@ class AgregarActivity : AppCompatActivity() {
                     } else {
                         Toast.makeText(
                             this,
-                            "Error al guardar: ${task.exception?.message}",
+                            getString(R.string.error_guardar, task.exception?.message),
                             Toast.LENGTH_LONG
                         ).show()
                     }

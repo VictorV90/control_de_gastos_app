@@ -120,4 +120,53 @@
     <string name="ia_esperando">Analizando tus gastos…</string>
     <string name="ia_sin_gastos">Aún no tienes gastos registrados. Agrega al menos uno desde la Lista para que el asistente pueda analizarlos.</string>
     <string name="ia_error_conexion">No se pudo conectar con el asistente. Revisa tu conexión a internet e inténtalo de nuevo.</string>
+
+    <!-- ===== Textos que estaban escritos en el código (.kt) ===== -->
+    <!-- Login y Registro -->
+    <string name="error_correo_vacio">Ingresa tu correo electrónico</string>
+    <string name="error_correo_invalido">Ingresa un correo válido</string>
+    <string name="error_contrasena_vacia">Ingresa tu contraseña</string>
+    <string name="error_contrasena_nueva">Ingresa una contraseña</string>
+    <string name="error_contrasena_corta">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="error_contrasenas_distintas">Las contraseñas no coinciden</string>
+    <string name="error_nombre_vacio">Ingresa tu nombre</string>
+    <string name="toast_bienvenido">Bienvenido</string>
+    <string name="error_credenciales">Correo o contraseña incorrectos</string>
+    <string name="error_sin_conexion">Sin conexión a internet</string>
+    <string name="error_iniciar_sesion">Error al iniciar sesión</string>
+    <string name="toast_selecciona_objetivo">Selecciona tu objetivo principal</string>
+    <string name="toast_aceptar_terminos">Debes aceptar los términos y condiciones</string>
+    <string name="toast_cuenta_creada">Cuenta creada para %1$s (%2$s)</string>
+    <string name="error_correo_registrado">Este correo ya está registrado</string>
+    <string name="error_formato_correo">El formato del correo no es válido</string>
+    <string name="error_crear_cuenta">No se pudo crear la cuenta</string>
+
+    <!-- Lista -->
+    <string name="txt_total_cargando">Total del mes: …</string>
+    <string name="formato_total_mes">Total del mes: %1$s</string>
+    <string name="error_cargar_gastos">Error al cargar gastos: %1$s</string>
+
+    <!-- Agregar y Editar -->
+    <string name="titulo_editar_gasto">Editar gasto</string>
+    <string name="btn_guardar_cambios">Guardar cambios</string>
+    <string name="error_monto_invalido">Ingresa un monto numérico válido</string>
+    <string name="error_fecha_vacia">Selecciona una fecha</string>
+    <string name="toast_fecha_calendario">Selecciona una fecha en el calendario</string>
+    <string name="error_medio_pago">Selecciona un método de pago</string>
+    <string name="toast_gasto_actualizado">Gasto actualizado</string>
+    <string name="error_actualizar">Error al actualizar: %1$s</string>
+    <string name="error_guardar">Error al guardar: %1$s</string>
+
+    <!-- Detalle -->
+    <string name="error_sin_id">No se encontró el ID del gasto</string>
+    <string name="detalle_sin_medio_pago">Sin especificar</string>
+    <string name="detalle_sin_nota">Sin nota</string>
+    <string name="estado_revisado">Revisado</string>
+    <string name="estado_pendiente">Pendiente</string>
+    <string name="btn_marcar_pendiente">Marcar como pendiente</string>
+    <string name="toast_marcado_revisado">Gasto marcado como revisado</string>
+    <string name="toast_marcado_pendiente">Gasto marcado como pendiente</string>
+    <string name="error_actualizar_estado">Error al actualizar estado: %1$s</string>
+    <string name="toast_gasto_eliminado">Gasto eliminado</string>
+    <string name="error_eliminar">Error al eliminar: %1$s</string>
 </resources>

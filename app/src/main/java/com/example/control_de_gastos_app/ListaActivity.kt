@@ -31,7 +31,7 @@ class ListaActivity : AppCompatActivity() {
         }
 
         txtTotalMes = findViewById(R.id.txtTotalMes)
-        txtTotalMes.text = "Total del mes: ..."
+        txtTotalMes.text = getString(R.string.txt_total_cargando)
 
         rvGastos = findViewById(R.id.rvGastos)
         rvGastos.layoutManager = LinearLayoutManager(this)
@@ -74,7 +74,7 @@ class ListaActivity : AppCompatActivity() {
                 } else {
                     Toast.makeText(
                         this,
-                        "Error al cargar gastos: ${task.exception?.message}",
+                        getString(R.string.error_cargar_gastos, task.exception?.message),
                         Toast.LENGTH_LONG
                     ).show()
                 }
@@ -84,7 +84,7 @@ class ListaActivity : AppCompatActivity() {
     private fun actualizarTotal(lista: List<Gasto>) {
         val total = lista.sumOf { it.monto }
         val totalTexto = String.format(Locale.US, "%,d", total).replace(",", ".")
-        txtTotalMes.text = "Total del mes: ${getString(R.string.formato_monto, totalTexto)}"
+        txtTotalMes.text = getString(R.string.formato_total_mes, getString(R.string.formato_monto, totalTexto))
     }
 
     fun irAAgregar(view: View) {
